@@ -1,0 +1,405 @@
+{
+  "track": "Jalur A — Software Engineering & Data Science (SE_DS)",
+  "algorithm": "Apriori (mlxtend)",
+  "max_len": 3,
+  "thresholds": {
+    "ALL": {
+      "n_transactions": 1686,
+      "min_support": 0.03,
+      "min_confidence_export": 0.2,
+      "strong_confidence": 0.5,
+      "strong_lift": 1.0
+    },
+    "SE": {
+      "n_transactions": 1383,
+      "min_support": 0.03,
+      "min_confidence_export": 0.2,
+      "strong_confidence": 0.5,
+      "strong_lift": 1.0
+    },
+    "DS": {
+      "n_transactions": 311,
+      "min_support": 0.05,
+      "min_confidence_export": 0.2,
+      "strong_confidence": 0.5,
+      "strong_lift": 1.0
+    },
+    "NICHE_ALL": {
+      "n_transactions": 1686,
+      "min_support": 0.015,
+      "min_confidence": 0.6,
+      "min_lift": 3.0
+    }
+  },
+  "counts": {
+    "ALL_frequent_itemsets": 1238,
+    "ALL_rules_exported": 3946,
+    "ALL_strong_rules": 1602,
+    "ALL_strong_cross_domain": 774,
+    "SE_strong_rules": 2100,
+    "DS_strong_rules": 1046,
+    "NICHE_specialized_rules": 1117
+  },
+  "sensitivity_table": [
+    {
+      "Segmen": "ALL (N=1,686)",
+      "min_support": 0.1,
+      "min_count": 169,
+      "Frequent_Itemsets": 72,
+      "L1": 30,
+      "L2": 36,
+      "L3": 6,
+      "Rules_All": 108,
+      "Rules_Conf>=0.20": 108,
+      "Rules_Strong(C>=0.5,L>1)": 54
+    },
+    {
+      "Segmen": "ALL (N=1,686)",
+      "min_support": 0.08,
+      "min_count": 135,
+      "Frequent_Itemsets": 137,
+      "L1": 36,
+      "L2": 77,
+      "L3": 24,
+      "Rules_All": 298,
+      "Rules_Conf>=0.20": 298,
+      "Rules_Strong(C>=0.5,L>1)": 132
+    },
+    {
+      "Segmen": "ALL (N=1,686)",
+      "min_support": 0.05,
+      "min_count": 85,
+      "Frequent_Itemsets": 423,
+      "L1": 52,
+      "L2": 206,
+      "L3": 165,
+      "Rules_All": 1402,
+      "Rules_Conf>=0.20": 1264,
+      "Rules_Strong(C>=0.5,L>1)": 520
+    },
+    {
+      "Segmen": "ALL (N=1,686)",
+      "min_support": 0.03,
+      "min_count": 51,
+      "Frequent_Itemsets": 1238,
+      "L1": 72,
+      "L2": 436,
+      "L3": 730,
+      "Rules_All": 5252,
+      "Rules_Conf>=0.20": 3946,
+      "Rules_Strong(C>=0.5,L>1)": 1602
+    },
+    {
+      "Segmen": "ALL (N=1,686)",
+      "min_support": 0.02,
+      "min_count": 34,
+      "Frequent_Itemsets": 2523,
+      "L1": 85,
+      "L2": 709,
+      "L3": 1729,
+      "Rules_All": 11792,
+      "Rules_Conf>=0.20": 7789,
+      "Rules_Strong(C>=0.5,L>1)": 3158
+    },
+    {
+      "Segmen": "ALL (N=1,686)",
+      "min_support": 0.015,
+      "min_count": 26,
+      "Frequent_Itemsets": 3748,
+      "L1": 91,
+      "L2": 900,
+      "L3": 2757,
+      "Rules_All": 18342,
+      "Rules_Conf>=0.20": 11191,
+      "Rules_Strong(C>=0.5,L>1)": 4505
+    },
+    {
+      "Segmen": "ALL (N=1,686)",
+      "min_support": 0.01,
+      "min_count": 17,
+      "Frequent_Itemsets": 6234,
+      "L1": 101,
+      "L2": 1219,
+      "L3": 4914,
+      "Rules_All": 31922,
+      "Rules_Conf>=0.20": 17155,
+      "Rules_Strong(C>=0.5,L>1)": 6833
+    },
+    {
+      "Segmen": "SE (N=1,383)",
+      "min_support": 0.1,
+      "min_count": 139,
+      "Frequent_Itemsets": 110,
+      "L1": 32,
+      "L2": 58,
+      "L3": 20,
+      "Rules_All": 236,
+      "Rules_Conf>=0.20": 236,
+      "Rules_Strong(C>=0.5,L>1)": 118
+    },
+    {
+      "Segmen": "SE (N=1,383)",
+      "min_support": 0.08,
+      "min_count": 111,
+      "Frequent_Itemsets": 200,
+      "L1": 42,
+      "L2": 102,
+      "L3": 56,
+      "Rules_All": 540,
+      "Rules_Conf>=0.20": 535,
+      "Rules_Strong(C>=0.5,L>1)": 243
+    },
+    {
+      "Segmen": "SE (N=1,383)",
+      "min_support": 0.05,
+      "min_count": 70,
+      "Frequent_Itemsets": 582,
+      "L1": 54,
+      "L2": 254,
+      "L3": 274,
+      "Rules_All": 2152,
+      "Rules_Conf>=0.20": 1885,
+      "Rules_Strong(C>=0.5,L>1)": 792
+    },
+    {
+      "Segmen": "SE (N=1,383)",
+      "min_support": 0.03,
+      "min_count": 42,
+      "Frequent_Itemsets": 1575,
+      "L1": 64,
+      "L2": 505,
+      "L3": 1006,
+      "Rules_All": 7046,
+      "Rules_Conf>=0.20": 5230,
+      "Rules_Strong(C>=0.5,L>1)": 2100
+    },
+    {
+      "Segmen": "SE (N=1,383)",
+      "min_support": 0.02,
+      "min_count": 28,
+      "Frequent_Itemsets": 3026,
+      "L1": 71,
+      "L2": 737,
+      "L3": 2218,
+      "Rules_All": 14782,
+      "Rules_Conf>=0.20": 9619,
+      "Rules_Strong(C>=0.5,L>1)": 3874
+    },
+    {
+      "Segmen": "DS (N=311)",
+      "min_support": 0.1,
+      "min_count": 32,
+      "Frequent_Itemsets": 150,
+      "L1": 30,
+      "L2": 69,
+      "L3": 51,
+      "Rules_All": 444,
+      "Rules_Conf>=0.20": 396,
+      "Rules_Strong(C>=0.5,L>1)": 240
+    },
+    {
+      "Segmen": "DS (N=311)",
+      "min_support": 0.08,
+      "min_count": 25,
+      "Frequent_Itemsets": 263,
+      "L1": 35,
+      "L2": 114,
+      "L3": 114,
+      "Rules_All": 912,
+      "Rules_Conf>=0.20": 767,
+      "Rules_Strong(C>=0.5,L>1)": 464
+    },
+    {
+      "Segmen": "DS (N=311)",
+      "min_support": 0.05,
+      "min_count": 16,
+      "Frequent_Itemsets": 596,
+      "L1": 44,
+      "L2": 214,
+      "L3": 338,
+      "Rules_All": 2456,
+      "Rules_Conf>=0.20": 2021,
+      "Rules_Strong(C>=0.5,L>1)": 1046
+    },
+    {
+      "Segmen": "DS (N=311)",
+      "min_support": 0.03,
+      "min_count": 10,
+      "Frequent_Itemsets": 1410,
+      "L1": 51,
+      "L2": 392,
+      "L3": 967,
+      "Rules_All": 6586,
+      "Rules_Conf>=0.20": 4969,
+      "Rules_Strong(C>=0.5,L>1)": 2179
+    }
+  ],
+  "top_5_core_rules_ALL": [
+    {
+      "antecedents_str": "React",
+      "consequents_str": "JavaScript",
+      "support": 0.18564650059311982,
+      "support_count": 313,
+      "confidence": 0.8215223097112861,
+      "lift": 2.4645669291338588
+    },
+    {
+      "antecedents_str": "REST API",
+      "consequents_str": "Git",
+      "support": 0.18564650059311982,
+      "support_count": 313,
+      "confidence": 0.6149312377210217,
+      "lift": 1.6803469478081727
+    },
+    {
+      "antecedents_str": "JavaScript",
+      "consequents_str": "React",
+      "support": 0.18564650059311982,
+      "support_count": 313,
+      "confidence": 0.5569395017793595,
+      "lift": 2.4645669291338583
+    },
+    {
+      "antecedents_str": "Git",
+      "consequents_str": "REST API",
+      "support": 0.18564650059311982,
+      "support_count": 313,
+      "confidence": 0.507293354943274,
+      "lift": 1.6803469478081727
+    },
+    {
+      "antecedents_str": "JavaScript",
+      "consequents_str": "Git",
+      "support": 0.18090154211150652,
+      "support_count": 305,
+      "confidence": 0.5427046263345197,
+      "lift": 1.482982171799028
+    }
+  ],
+  "top_5_high_lift_1to1_ALL": [
+    {
+      "antecedents_str": "Data Warehouse",
+      "consequents_str": "ETL / ELT",
+      "support": 0.03202846975088968,
+      "support_count": 54,
+      "confidence": 0.782608695652174,
+      "lift": 10.228513650151669
+    },
+    {
+      "antecedents_str": "Kotlin",
+      "consequents_str": "Android SDK",
+      "support": 0.03202846975088968,
+      "support_count": 54,
+      "confidence": 0.7297297297297298,
+      "lift": 9.92197035745423
+    },
+    {
+      "antecedents_str": "iOS",
+      "consequents_str": "Android SDK",
+      "support": 0.04329774614472123,
+      "support_count": 73,
+      "confidence": 0.7019230769230769,
+      "lift": 9.543889578163771
+    },
+    {
+      "antecedents_str": "Android SDK",
+      "consequents_str": "iOS",
+      "support": 0.04329774614472123,
+      "support_count": 73,
+      "confidence": 0.5887096774193549,
+      "lift": 9.543889578163771
+    },
+    {
+      "antecedents_str": "C#",
+      "consequents_str": ".NET",
+      "support": 0.0498220640569395,
+      "support_count": 84,
+      "confidence": 0.6885245901639344,
+      "lift": 8.473375613258346
+    }
+  ],
+  "top_5_high_lift_1to1_SE": [
+    {
+      "antecedents_str": "Ansible",
+      "consequents_str": "Terraform",
+      "support": 0.03181489515545915,
+      "support_count": 44,
+      "confidence": 0.676923076923077,
+      "lift": 12.318218623481783
+    },
+    {
+      "antecedents_str": "Terraform",
+      "consequents_str": "Ansible",
+      "support": 0.03181489515545915,
+      "support_count": 44,
+      "confidence": 0.5789473684210527,
+      "lift": 12.318218623481782
+    },
+    {
+      "antecedents_str": "Swift",
+      "consequents_str": "iOS",
+      "support": 0.036153289949385395,
+      "support_count": 50,
+      "confidence": 0.8928571428571429,
+      "lift": 11.873282967032967
+    },
+    {
+      "antecedents_str": "Terraform",
+      "consequents_str": "Prometheus / Grafana",
+      "support": 0.03181489515545915,
+      "support_count": 44,
+      "confidence": 0.5789473684210527,
+      "lift": 8.99645180366647
+    },
+    {
+      "antecedents_str": "Ansible",
+      "consequents_str": "Jenkins",
+      "support": 0.03398409255242227,
+      "support_count": 47,
+      "confidence": 0.723076923076923,
+      "lift": 8.92870879120879
+    }
+  ],
+  "top_5_high_lift_1to1_DS": [
+    {
+      "antecedents_str": "PyTorch",
+      "consequents_str": "TensorFlow",
+      "support": 0.12218649517684887,
+      "support_count": 38,
+      "confidence": 0.9743589743589743,
+      "lift": 7.575641025641026
+    },
+    {
+      "antecedents_str": "TensorFlow",
+      "consequents_str": "PyTorch",
+      "support": 0.12218649517684887,
+      "support_count": 38,
+      "confidence": 0.9500000000000001,
+      "lift": 7.575641025641026
+    },
+    {
+      "antecedents_str": "Computer Vision",
+      "consequents_str": "Deep Learning",
+      "support": 0.08681672025723473,
+      "support_count": 27,
+      "confidence": 0.7714285714285715,
+      "lift": 5.851567944250872
+    },
+    {
+      "antecedents_str": "Deep Learning",
+      "consequents_str": "Computer Vision",
+      "support": 0.08681672025723473,
+      "support_count": 27,
+      "confidence": 0.6585365853658538,
+      "lift": 5.851567944250872
+    },
+    {
+      "antecedents_str": "Scikit-learn",
+      "consequents_str": "PyTorch",
+      "support": 0.06109324758842444,
+      "support_count": 19,
+      "confidence": 0.7307692307692308,
+      "lift": 5.82741617357002
+    }
+  ]
+}

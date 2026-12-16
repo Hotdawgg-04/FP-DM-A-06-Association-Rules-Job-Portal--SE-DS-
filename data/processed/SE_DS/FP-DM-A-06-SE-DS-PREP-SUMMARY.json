@@ -1,0 +1,71 @@
+{
+  "funnel": [
+    {
+      "stage": "1. Raw Gabungan (Scraping + API)",
+      "rows": 11287
+    },
+    {
+      "stage": "2a. Setelah Dedup Intra-Sumber",
+      "rows": 8795
+    },
+    {
+      "stage": "2b. Setelah Dedup Overlap LinkedIn",
+      "rows": 8722
+    },
+    {
+      "stage": "2c. Setelah Dedup Cross-Source (Hash)",
+      "rows": 7505
+    },
+    {
+      "stage": "2d. Setelah Dedup Deskripsi Identik",
+      "rows": 7443
+    },
+    {
+      "stage": "3a. Setelah Filter Wilayah Indonesia",
+      "rows": 7425
+    },
+    {
+      "stage": "3b. Setelah Filter Domain SE & DS",
+      "rows": 1820
+    },
+    {
+      "stage": "4. Transaksi Valid (>= 1 Skill)",
+      "rows": 1686
+    }
+  ],
+  "domain_counts_final": {
+    "Software Engineering": 1375,
+    "Data Science": 303,
+    "Both (SE & DS)": 8
+  },
+  "portal_counts_final": {
+    "Glints ID": 663,
+    "Foundit ID": 286,
+    "KitaLulus": 164,
+    "JSearch (Google for Jobs)": 162,
+    "Fantastic LinkedIn (Direct)": 123,
+    "LinkedIn RapidAPI (Fantastic)": 96,
+    "Kalibrr": 62,
+    "Tech in Asia": 53,
+    "Dealls": 41,
+    "Careerjet API": 34,
+    "Jooble ID API": 2
+  },
+  "matrix_shapes": {
+    "ALL": [
+      1686,
+      109
+    ],
+    "SE": [
+      1383,
+      108
+    ],
+    "DS": [
+      311,
+      90
+    ]
+  },
+  "unique_skills_extracted": 109,
+  "avg_skills_per_job": 8.73,
+  "median_skills_per_job": 8.0
+}
