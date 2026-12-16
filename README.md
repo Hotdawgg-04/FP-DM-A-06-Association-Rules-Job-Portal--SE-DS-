@@ -3,7 +3,9 @@
 **Judul Final Project:**  
 *Penerapan Association Rule Mining Menggunakan Algoritma Apriori untuk Mengungkap Pola Kebutuhan Skill Bidang Software Engineering dan Data Science Melalui Web Scraping*
 
-Folder ini adalah **versi bersih khusus Jalur SE & Data Science (`SE_DS`)** yang telah dirapikan dan dinomori ulang sesuai **Panduan Final Project Data Mining** untuk keperluan **pengumpulan luaran** dan **deployment ke Streamlit Community Cloud** (tanpa cabang `ALL_IT`, `Ekspansi IT`, `Global`, file rahasia `.env`, maupun backup JSON mentah).
+- **Kelompok:** `FP-DM-A-06` (Data Mining Kelas A)
+- **Aplikasi Streamlit Aktif:** https://fp-dm-a-06.streamlit.app/
+- **Metodologi:** CRISP-DM & Association Rule Mining (`Apriori` — `mlxtend`)
 
 ---
 
@@ -62,62 +64,56 @@ FP-DM-A-06-Association Rules Job Portal (SE-DS)/
 ├── .gitignore                                                  # Melindungi file rahasia (.env) & cache
 ├── pyrightconfig.json                                          # Konfigurasi type checking dashboard
 ├── requirements.txt                                            # Dependensi Python (streamlit>=1.68.0)
-└── README.md                                                   # Dokumentasi proyek & panduan deploy
+└── README.md                                                   # Dokumentasi proyek & penjelasan tiap file Python
 ```
 
 ---
 
 ## 2. Dataset Mentah Tunggal (`11.287` Baris)
 
-Seluruh data mentah sebelum *Data Preparation* telah digabung ke dalam **1 file CSV tunggal** sesuai ketentuan penamaan Panduan (`FP-DM-A-06-DATASET.csv`) dan langsung dibaca oleh notebook urutan **3** dan **4**:
+Seluruh data mentah sebelum *Data Preparation* disimpan pada **1 file CSV tunggal** sesuai format penamaan Panduan (`FP-DM-A-06-DATASET.csv`) dan dibaca langsung oleh notebook urutan **3** dan **4**:
 
 | File | Komposisi | Dimensi |
 | :--- | :--- | :--- |
 | **`data/raw/FP-DM-A-06-DATASET.csv`** | **9.564** baris web scraping (`KODEPROGRAM_1`) + **1.723** baris API access (`KODEPROGRAM_2`) | **11.287 baris × 17 kolom** |
 
-> File pecahan per portal di `data/raw/Lokal Indonesia/` dan `Official API/` dipertahankan agar sel penggabungan pada `KODEPROGRAM_1` dan `KODEPROGRAM_2` dapat dijalankan ulang kapan saja tanpa mengirim *request* baru ke server/API.
+> File CSV pecahan per portal di `data/raw/Lokal Indonesia/` dan `Official API/` disimpan untuk reproduksi penggabungan pada `KODEPROGRAM_1` dan `KODEPROGRAM_2` tanpa mengirim *request* baru ke server/API.
 
 ---
 
-## 3. Penjelasan Singkat File Program (Sesuai Panduan B.3)
+## 3. Penjelasan Singkat Isi Tiap File Python & Notebook (`Panduan B.3`)
 
-| Urutan | File | Tahap CRISP-DM | Fungsi Utama |
+### A. File Notebook Analisis (`CRISP-DM` Berurutan 1–5)
+
+| Urutan | Nama File | Tahap CRISP-DM | Penjelasan Singkat Isi File |
 | :---: | :--- | :--- | :--- |
-| 1 | `FP-DM-A-06-KODEPROGRAM_1_Scraping_Portal_Indonesia.ipynb` | Data Acquisition (2a) | Mengumpulkan 9.564 lowongan dari Kalibrr, Dealls, Glints ID, Foundit ID, KitaLulus, dan Tech in Asia (lolos audit `robots.txt`). |
-| 2 | `FP-DM-A-06-KODEPROGRAM_2_Official_API_Access_Indonesia.ipynb` | Data Acquisition (2b) | Mengumpulkan 1.723 lowongan dari Careerjet API, Fantastic LinkedIn, JSearch, LinkedIn RapidAPI, dan Jooble API, lalu menggabungkan ke-11 sumber ke `data/raw/FP-DM-A-06-DATASET.csv`. *(Jangan di-Run All agar tidak memotong kuota API; cukup jalankan Bagian 1 & 7 untuk merge ulang lokal.)* |
-| 3 | `FP-DM-A-06-KODEPROGRAM_3_Data_Understanding_and_EDA.ipynb` | Data Understanding (2) | Memuat `FP-DM-A-06-DATASET.csv` (`11.287` baris), audit kualitas 6 dimensi, dan EDA awal lintas portal/wilayah/domain. |
-| 4 | `FP-DM-A-06-KODEPROGRAM_4_Data_Preparation.ipynb` | Data Preparation (3) | Memuat `FP-DM-A-06-DATASET.csv`, deduplikasi 4 lapis, filter lokasi Indonesia, klasifikasi domain SE/DS, ekstraksi 109 skill kanonik, dan ekspor matriks biner (`1.686 × 109`) ke `data/processed/SE_DS/`. |
-| 5 | `FP-DM-A-06-KODEPROGRAM_5_Data_Modeling_&_Evaluation.ipynb` | Modeling & Evaluation (4–5) | Algoritma Apriori (`mlxtend`), uji sensitivitas `min_support` (`0.10`–`0.01`), evaluasi metrik (*Support, Confidence, Lift, Leverage, Conviction, Zhang*), scan `NICHE`, serta visualisasi. |
-| 6 | `dashboard/app.py` (+ `loader.py`, `components/`, `tabs/`) | Deployment (6) | Aplikasi Streamlit interaktif 5 tab: Overview & Funnel, EDA ber-pagination, Modeling & Evaluasi, Network & Ego Graph, serta Simulasi Rekomendasi Skill & Kurasi BAB IV. |
+| 1 | `FP-DM-A-06-KODEPROGRAM_1_Scraping_Portal_Indonesia.ipynb` | Data Acquisition (2a) | Mengakuisisi **9.564** lowongan kerja dari 6 portal Indonesia yang lolos pemeriksaan `robots.txt` (Kalibrr, Dealls, Glints ID, Foundit ID, KitaLulus, Tech in Asia) dan menyimpannya ke `data/raw/Lokal Indonesia/`. |
+| 2 | `FP-DM-A-06-KODEPROGRAM_2_Official_API_Access_Indonesia.ipynb` | Data Acquisition (2b) | Mengakuisisi **1.723** lowongan dari 5 sumber API resmi/pihak ketiga (Careerjet, Fantastic.jobs LinkedIn, JSearch, LinkedIn RapidAPI, Jooble), lalu pada **Bagian 7** menggabungkan seluruh 11 sumber menjadi `data/raw/FP-DM-A-06-DATASET.csv` (`11.287` baris). *(Data sudah tersimpan; tidak perlu Run All agar kuota API aman — jalankan Bagian 1 & 7 saja untuk merge ulang lokal.)* |
+| 3 | `FP-DM-A-06-KODEPROGRAM_3_Data_Understanding_and_EDA.ipynb` | Data Understanding (2) | Memuat `FP-DM-A-06-DATASET.csv` (`11.287` baris), mengidentifikasi tipe atribut, mengaudit kualitas data 6 dimensi (*Completeness, Uniqueness, Consistency, Conformity, Timeliness, Integrity*), serta memvisualisasikan EDA awal. |
+| 4 | `FP-DM-A-06-KODEPROGRAM_4_Data_Preparation.ipynb` | Data Preparation (3) | Memuat `FP-DM-A-06-DATASET.csv`, membersihkan HTML/tanggal/metadata, menjalankan deduplikasi 4 lapis, menyaring wilayah Indonesia & domain **SE & Data Science**, mengekstrak **109** skill kanonik (*anti-substring regex*), dan mengekspor dataset bersih (`1.686` baris) serta matriks biner `TransactionEncoder` ke `data/processed/SE_DS/`. |
+| 5 | `FP-DM-A-06-KODEPROGRAM_5_Data_Modeling_&_Evaluation.ipynb` | Modeling & Evaluation (4–5) | Menjalankan algoritma **Apriori** (`mlxtend`) pada matriks segmen `ALL`, `SE`, `DS`, dan scan `NICHE`; menguji sensitivitas `min_support` (`0.10`–`0.01`); mengevaluasi metrik (*Support, Confidence, Lift, Leverage, Conviction, Zhang*); serta memvisualisasikan *scatter*, *heatmap*, dan graf jaringan. |
+
+### B. File Aplikasi Visualisasi Streamlit (`dashboard/`)
+
+| Nama File | Fungsi Utama |
+| :--- | :--- |
+| `dashboard/app.py` | Entrypoint aplikasi Streamlit: memuat konfigurasi halaman, tema, filter global dari sidebar, *header*, tombol ekspor CSV, dan merender 5 tab visualisasi. |
+| `dashboard/loader.py` | Modul pemuatan data dari `data/processed/SE_DS/` dengan `@st.cache_data` (rules, dataset bersih, ringkasan persiapan data, dan ringkasan model). |
+| `dashboard/components/sidebar.py` | Komponen sidebar kontrol global: pemilih segmen (`ALL`, `SE`, `DS`, `NICHE`), slider `Min Support` / `Min Confidence` / `Min Lift`, toggle `Cross-Domain`, dan pencarian skill. |
+| `dashboard/components/styles.py` | Pengaturan CSS desain antarmuka (tema terang `#F8FAFC`, sidebar navy `#0F172A`, aksen brand `#2563EB`, serta font `Plus Jakarta Sans` & `JetBrains Mono`). |
+| `dashboard/tabs/tab1_overview.py` | **Tab 1 (Overview & Funnel):** 4 kartu KPI, *Data Reduction Funnel*, proporsi rumpun SE/DS, kontribusi 11 portal (`JSearch` digabung), dan matriks ringkasan segmen. |
+| `dashboard/tabs/tab2_eda.py` | **Tab 2 (EDA):** Filter wilayah/mode/jumlah skill, top jabatan & top skill, sebaran geografis, proporsi *work mode*, histogram jumlah skill, serta tabel pratinjau lowongan ber-*pagination*. |
+| `dashboard/tabs/tab3_modeling.py` | **Tab 3 (Modeling & Evaluasi):** KPI pemodelan, grafik sensitivitas `min_support`, *scatter plot Support vs Confidence*, *heatmap Confidence Core Skills*, analisis asimetri & jebakan `Lift < 1`, serta tabel rules interaktif. |
+| `dashboard/tabs/tab4_network.py` | **Tab 4 (Jaringan Skill):** Graf berarah ekosistem 4 komunitas keahlian (`NetworkX` + `Plotly`) dan *Focus-Skill Ego Network* (relasi 1-hop masuk & keluar per skill). |
+| `dashboard/tabs/tab5_recommendation.py` | **Tab 5 (Rekomendasi Skill):** Simulasi interaktif rekomendasi skill lanjutan berdasarkan profil yang dikuasai, *preset* 1-klik, implikasi strategis, dan kurasi rules pilihan BAB IV. |
 
 ---
 
-## 4. Menjalankan Aplikasi Secara Lokal
+## 4. Akses Dashboard Online & Menjalankan Secara Lokal
 
-```bash
-pip install -r requirements.txt
-streamlit run dashboard/app.py
-```
-
----
-
-## 5. Panduan Deploy ke Streamlit Community Cloud
-
-1. Buat repository GitHub baru lalu *push* seluruh isi folder ini (pastikan `data/processed/SE_DS/`, `dashboard/`, `.streamlit/config.toml`, dan `requirements.txt` ikut ter-push).
-2. Buka **https://share.streamlit.io**, login dengan GitHub, lalu klik **Create app**.
-3. Pilih **Repository**, **Branch** (`main`), dan isi **Main file path** dengan:
-   ```text
-   dashboard/app.py
-   ```
-4. Klik **Deploy**. Setelah aktif, salin tautan publik HTTPS aplikasi ke dalam file `FP-DM-A-06-LINKSTREAMLIT.pdf`.
-
-> Aplikasi Streamlit membaca *flat-file* CSV & JSON langsung dari `data/processed/SE_DS/` tanpa database server dan tanpa memerlukan `.env`/API key.
-
----
-
-## 6. Checklist Luaran Final Project (`FP-DM-A-06`)
-
-- [ ] `FP-DM-A-06-REPORT.pdf` — Laporan lengkap BAB I–V (PDF)
-- [x] `FP-DM-A-06-DATASET.csv` — Dataset mentah tunggal (`11.287 baris × 17 kolom`, di `data/raw/`)
-- [x] `FP-DM-A-06-KODEPROGRAM_1` s.d. `_5.ipynb` + `README.md` + folder `dashboard/`
-- [ ] `FP-DM-A-06-LINKSTREAMLIT.pdf` — Tautan aplikasi Streamlit aktif (PDF)
+- **Dashboard Streamlit Online:** https://fp-dm-a-06.streamlit.app/
+- **Menjalankan di Komputer Lokal:**
+  ```bash
+  pip install -r requirements.txt
+  streamlit run dashboard/app.py
+  ```
